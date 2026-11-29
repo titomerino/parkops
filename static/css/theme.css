@@ -2,6 +2,10 @@
  * Tema ParkOps: los mismos colores y tipografía de la página de venta.
  * Se carga después de Bootstrap y solo redefine sus variables y colores,
  * así las plantillas siguen usando las clases de siempre (bg-dark, btn-success...).
+ *
+ * El tema oscuro es el de siempre. El claro se activa con
+ * <html data-theme="light"> (ver el final del archivo); cada usuario lo elige
+ * en su menú y queda guardado en su navegador (localStorage «parkops.theme»).
  */
 
 :root {
@@ -19,6 +23,12 @@
   --po-cyan: #38bdf8;
   --po-gold: #f5b942;
   --po-red: #f87171;
+  --po-accent: #22c55e;          /* verde para texto e íconos sobre superficies */
+  --po-nav-text: #cbd3dd;
+  --po-placeholder: #5d6876;
+  --po-shadow: rgba(0, 0, 0, .8);
+  --po-shadow-strong: rgba(0, 0, 0, .9);
+  --po-hover: brightness(1.12);
 
   --bs-body-font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --bs-body-bg: var(--po-bg);
@@ -229,7 +239,7 @@ hr { border-color: var(--po-line); opacity: 1; }
   background-color: var(--po-surface);
   background-image: linear-gradient(var(--bs-alert-bg), var(--bs-alert-bg));
   border: 1px solid var(--bs-alert-border-color);
-  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .9);
+  box-shadow: 0 16px 40px -12px var(--po-shadow-strong);
 }
 .po-toasts .alert.fade:not(.show) { transform: translateY(-12px); }
 .po-toasts .alert.fade { transition: opacity .25s ease, transform .25s ease; }
@@ -255,7 +265,7 @@ hr { border-color: var(--po-line); opacity: 1; }
   border: 0;
   transition: transform .1s ease, filter .15s ease;
 }
-.po-tile:hover { filter: brightness(1.12); color: var(--po-text); }
+.po-tile:hover { filter: var(--po-hover); color: var(--po-text); }
 .po-tile:active { transform: scale(.98); }
 /* Panel en dos columnas: en el celular el ícono va arriba y el título debajo
    para que el nombre tenga todo el ancho; en pantallas grandes, al lado */
@@ -288,7 +298,7 @@ hr { border-color: var(--po-line); opacity: 1; }
   background-color: var(--po-inset);
   color: var(--po-muted);
 }
-.form-control::placeholder { color: #5d6876; }
+.form-control::placeholder { color: var(--po-placeholder); }
 .form-control:focus, .form-select:focus {
   border-color: var(--po-green) !important;
   box-shadow: 0 0 0 .2rem rgba(34, 197, 94, .18) !important;
@@ -314,7 +324,7 @@ nav.position-fixed.bottom-0 > .bg-dark {
   background-color: var(--po-surface) !important;
   border-color: var(--po-line) !important;
 }
-nav.position-fixed.bottom-0 small { color: #cbd3dd !important; }
+nav.position-fixed.bottom-0 small { color: var(--po-nav-text) !important; }
 
 /* Tablas */
 .table-dark {
@@ -329,3 +339,154 @@ nav.position-fixed.bottom-0 small { color: #cbd3dd !important; }
 /* Deja que un texto dentro de una fila flex se recorte con «…» (text-truncate)
    en vez de ensanchar la tarjeta y toda la página en el celular */
 .min-w-0 { min-width: 0; }
+
+
+/* ============================================================ Tema claro
+ * Mismo verde de marca sobre fondos claros. Las clases de Bootstrap pensadas
+ * para fondo oscuro (bg-dark, text-light, btn-close-white...) se reinterpretan
+ * aquí para no tener que tocar cada plantilla.
+ */
+:root[data-theme="light"] {
+  --po-bg: #f2f4f7;
+  --po-surface: #ffffff;
+  --po-surface-2: #eef1f5;
+  --po-inset: #f7f9fb;
+  --po-line: #e2e7ee;
+  --po-line-strong: #c8d0db;
+  --po-text: #0f172a;
+  --po-muted: #5b6675;
+  --po-green: #22c55e;
+  --po-green-hover: #1fb455;
+  --po-on-green: #04130a;
+  --po-cyan: #0284c7;
+  --po-gold: #b7791f;
+  --po-red: #dc2626;
+  --po-accent: #15803d;
+  --po-nav-text: #334155;
+  --po-placeholder: #94a3b8;
+  --po-shadow: rgba(15, 23, 42, .18);
+  --po-shadow-strong: rgba(15, 23, 42, .22);
+  --po-hover: brightness(.97);
+
+  --bs-body-bg: var(--po-bg);
+  --bs-body-color: var(--po-text);
+  --bs-border-color: var(--po-line);
+  --bs-dark-rgb: 255, 255, 255;          /* bg-dark → superficie blanca */
+  --bs-light-rgb: 15, 23, 42;            /* text-light → texto oscuro */
+  --bs-success: #15803d;
+  --bs-success-rgb: 21, 128, 61;
+  --bs-info: #0284c7;
+  --bs-info-rgb: 2, 132, 199;
+  --bs-warning: #b45309;
+  --bs-warning-rgb: 180, 83, 9;
+  --bs-danger: #dc2626;
+  --bs-danger-rgb: 220, 38, 38;
+  --bs-secondary-rgb: 100, 116, 139;
+  --bs-link-color: #15803d;
+  --bs-link-color-rgb: 21, 128, 61;
+  --bs-link-hover-color: #166534;
+  --bs-link-hover-color-rgb: 22, 101, 52;
+  --bs-heading-color: var(--po-text);
+}
+:root[data-theme="light"] body { color-scheme: light; }
+
+/* Clases que en el tema claro cambian de sentido */
+[data-theme="light"] .text-white { color: var(--po-text) !important; }
+[data-theme="light"] .btn .text-white, [data-theme="light"] .badge.text-white { color: #fff !important; }
+[data-theme="light"] .text-dark { color: #0f172a !important; }
+[data-theme="light"] .bg-light { background-color: var(--po-surface-2) !important; }
+[data-theme="light"] .badge.bg-light.text-dark { background-color: var(--po-surface-2) !important; color: var(--po-text) !important; }
+[data-theme="light"] .bg-black-custom, [data-theme="light"] .card.bg-black-custom { background-color: var(--po-surface-2) !important; }
+[data-theme="light"] .btn-close-white,
+[data-theme="light"] .alert .btn-close { filter: none; }
+[data-theme="light"] .text-bg-success { color: #fff !important; }
+[data-theme="light"] .text-bg-warning { color: #fff !important; }
+[data-theme="light"] .text-bg-info { color: #fff !important; }
+[data-theme="light"] .card { box-shadow: 0 1px 2px rgba(15, 23, 42, .06); }
+[data-theme="light"] .shadow-sm { box-shadow: 0 1px 3px rgba(15, 23, 42, .08) !important; }
+[data-theme="light"] .shadow, [data-theme="light"] .shadow-lg { box-shadow: 0 12px 32px -12px var(--po-shadow) !important; }
+
+/* Botones */
+[data-theme="light"] .btn-dark,
+[data-theme="light"] .btn-secondary {
+  --bs-btn-color: var(--po-text);
+  --bs-btn-bg: var(--po-surface-2);
+  --bs-btn-border-color: var(--po-line);
+  --bs-btn-hover-color: var(--po-text);
+  --bs-btn-hover-bg: #e2e7ee;
+  --bs-btn-hover-border-color: var(--po-line-strong);
+  --bs-btn-active-color: var(--po-text);
+  --bs-btn-active-bg: #e2e7ee;
+  --bs-btn-active-border-color: var(--po-line-strong);
+}
+[data-theme="light"] .btn-outline-light {
+  --bs-btn-color: var(--po-text);
+  --bs-btn-border-color: var(--po-line-strong);
+  --bs-btn-hover-color: var(--po-text);
+  --bs-btn-hover-bg: var(--po-surface-2);
+  --bs-btn-hover-border-color: #94a3b8;
+  --bs-btn-active-color: var(--po-text);
+  --bs-btn-active-bg: var(--po-surface-2);
+  --bs-btn-active-border-color: #94a3b8;
+}
+[data-theme="light"] .btn-outline-secondary { --bs-btn-hover-bg: var(--po-surface-2); --bs-btn-hover-border-color: #94a3b8; }
+[data-theme="light"] .btn-warning {
+  --bs-btn-color: #1a1200; --bs-btn-bg: #f5b942; --bs-btn-border-color: #f5b942;
+  --bs-btn-hover-bg: #f8c867; --bs-btn-hover-border-color: #f8c867;
+}
+[data-theme="light"] .btn-info {
+  --bs-btn-color: #fff; --bs-btn-bg: #0284c7; --bs-btn-border-color: #0284c7;
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #0369a1; --bs-btn-hover-border-color: #0369a1;
+}
+[data-theme="light"] .btn-outline-info { --bs-btn-border-color: rgba(2, 132, 199, .45); --bs-btn-hover-color: #fff; }
+[data-theme="light"] .btn-outline-warning { --bs-btn-border-color: rgba(183, 121, 31, .5); --bs-btn-hover-color: #fff; }
+[data-theme="light"] .btn-outline-danger { --bs-btn-border-color: rgba(220, 38, 38, .45); }
+
+/* Alertas */
+[data-theme="light"] .alert-success { --bs-alert-color: #166534; --bs-alert-bg: rgba(34, 197, 94, .12); --bs-alert-border-color: rgba(22, 163, 74, .35); }
+[data-theme="light"] .alert-info { --bs-alert-color: #075985; --bs-alert-bg: rgba(14, 165, 233, .1); --bs-alert-border-color: rgba(2, 132, 199, .3); }
+[data-theme="light"] .alert-warning { --bs-alert-color: #92400e; --bs-alert-bg: rgba(245, 158, 11, .12); --bs-alert-border-color: rgba(217, 119, 6, .35); }
+[data-theme="light"] .alert-danger { --bs-alert-color: #991b1b; --bs-alert-bg: rgba(239, 68, 68, .1); --bs-alert-border-color: rgba(220, 38, 38, .3); }
+[data-theme="light"] .alert-primary { --bs-alert-color: #1e40af; --bs-alert-bg: rgba(37, 99, 235, .08); --bs-alert-border-color: rgba(37, 99, 235, .25); }
+
+/* Formularios */
+[data-theme="light"] .form-control,
+[data-theme="light"] .form-select { color: var(--po-text); }
+[data-theme="light"] .form-control.bg-dark, [data-theme="light"] .form-select.bg-dark,
+[data-theme="light"] .card .form-control, [data-theme="light"] .card .form-select,
+[data-theme="light"] .modal .form-control, [data-theme="light"] .modal .form-select { background-color: #fff !important; }
+[data-theme="light"] .form-select {
+  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23334155' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+[data-theme="light"] .form-check-input { background-color: #fff; border-color: var(--po-line-strong); }
+[data-theme="light"] .form-check-input:checked { background-color: var(--po-green); border-color: var(--po-green); }
+
+/* Menú de usuario, tablas y barra inferior */
+[data-theme="light"] .dropdown-menu-dark {
+  --bs-dropdown-color: var(--po-text);
+  --bs-dropdown-bg: #fff;
+  --bs-dropdown-border-color: var(--po-line);
+  --bs-dropdown-link-color: var(--po-text);
+  --bs-dropdown-link-hover-color: var(--po-text);
+  --bs-dropdown-link-hover-bg: var(--po-surface-2);
+  --bs-dropdown-header-color: var(--po-muted);
+  --bs-dropdown-divider-bg: var(--po-line);
+}
+[data-theme="light"] .table-dark {
+  --bs-table-color: var(--po-text);
+  --bs-table-bg: #fff;
+  --bs-table-border-color: var(--po-line);
+  --bs-table-striped-color: var(--po-text);
+  --bs-table-striped-bg: var(--po-surface-2);
+  --bs-table-hover-color: var(--po-text);
+  --bs-table-hover-bg: var(--po-surface-2);
+  color: var(--po-text);
+}
+[data-theme="light"] .po-navbar { background-color: rgba(242, 244, 247, .92); backdrop-filter: blur(8px); }
+[data-theme="light"] nav.position-fixed.bottom-0 > .bg-dark { box-shadow: 0 -6px 20px -12px var(--po-shadow) !important; }
+[data-theme="light"] .modal-backdrop.show { opacity: .35; }
+
+/* Selector de tema en el menú de usuario */
+.po-theme-toggle .bi-sun-fill { display: none; }
+[data-theme="light"] .po-theme-toggle .bi-sun-fill { display: inline-block; }
+[data-theme="light"] .po-theme-toggle .bi-moon-stars-fill { display: none; }

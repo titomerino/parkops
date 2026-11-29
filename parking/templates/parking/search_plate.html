@@ -145,7 +145,7 @@
     border: 1px solid var(--po-line-strong);
     border-radius: 14px;
     background: var(--po-surface);
-    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, .8);
+    box-shadow: 0 20px 40px -12px var(--po-shadow);
   }
   .plate-suggestion {
     display: flex;
@@ -165,9 +165,9 @@
     display: grid;
     place-items: center;
   }
-  .plate-suggestion .ps-icon { background: rgba(34, 197, 94, .14); color: var(--po-green); }
+  .plate-suggestion .ps-icon { background: rgba(34, 197, 94, .14); color: var(--po-accent); }
   .plate-suggestion .ps-plate { font-weight: 700; letter-spacing: .03em; }
-  .plate-suggestion .ps-plate mark { padding: 0; background: none; color: var(--po-green); }
+  .plate-suggestion .ps-plate mark { padding: 0; background: none; color: var(--po-accent); }
   .plate-suggestion .ps-detail { color: var(--po-muted); font-size: .75rem; }
   .plate-suggestion .ps-go { margin-left: auto; flex: none; font-size: .75rem; font-weight: 600; }
   .plate-suggestions::-webkit-scrollbar { width: 6px; }

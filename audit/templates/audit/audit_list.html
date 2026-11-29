@@ -4,13 +4,7 @@
 
 {% block content %}
 
-<div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-    <h2 class="h6 mb-0">Auditoría de {{ current_parking.name }}</h2>
-    <button class="btn btn-sm rounded-pill text-nowrap {% if filtered %}btn-success{% else %}btn-outline-light{% endif %}"
-            data-bs-toggle="collapse" data-bs-target="#auditFilters" aria-expanded="false">
-        <i class="bi bi-funnel me-1"></i>Filtros
-    </button>
-</div>
+<h2 class="h6 mb-3">Auditoría de {{ current_parking.name }}</h2>
 
 <!-- Filtros -->
 <div class="collapse{% if filtered %} show{% endif %}" id="auditFilters">
@@ -132,6 +126,13 @@
     <i class="bi bi-lock me-1"></i>Los registros no se pueden editar ni borrar. Se guardan 12 meses.
 </div>
 
+<script>
+  // Los filtros están arriba: al abrirlos desde la barra inferior se sube a verlos
+  document.getElementById("auditFilters").addEventListener("show.bs.collapse", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+
 {% endblock %}
 
 {% block menu_bottom %}
@@ -152,6 +153,16 @@
                     <small class="text-light">Auditoría</small>
                 </div>
             </a>
+            <div class="vr text-secondary opacity-50" style="height:32px;"></div>
+            {# Abre los filtros de arriba; verde si hay un filtro aplicado #}
+            <button type="button" class="btn p-0 border-0 fw-normal lh-base text-decoration-none" id="auditFiltersToggle"
+                    data-bs-toggle="collapse" data-bs-target="#auditFilters"
+                    aria-controls="auditFilters" aria-expanded="{% if filtered %}true{% else %}false{% endif %}">
+                <div class="d-flex flex-column align-items-center px-3">
+                    <i class="bi {% if filtered %}bi-funnel-fill text-success{% else %}bi-funnel text-light{% endif %} fs-4"></i>
+                    <small class="text-light">Filtros</small>
+                </div>
+            </button>
         </div>
     </div>
 </nav>

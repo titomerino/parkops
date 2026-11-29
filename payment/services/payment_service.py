@@ -4,6 +4,11 @@ from payment.models import Subscription
 from django.utils.timezone import localdate
 from payment.models import Payment
 
+MONTHS = [
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+]
+
 
 def generate_current_month_payments(parking):
     subscriptions = Subscription.objects.filter(parking=parking, active=True)
@@ -51,4 +56,6 @@ def notify_pending_payments(request):
     generate_current_month_payments(request.parking)
 
     for payment in get_pending_payments(request.parking):
-        messages.error(request, str(payment))
+        # En español aunque el sitio esté en inglés (str(payment) usa %B)
+        month = f"{MONTHS[payment.billing_date.month - 1]} {payment.billing_date.year}"
+        messages.error(request, f"Mensualidad pendiente: ${payment.amount} de {month}")

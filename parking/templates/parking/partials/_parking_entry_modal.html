@@ -24,31 +24,10 @@ También la usan Empleados y Tarifas para sus formularios.
   </div>
 </div>
 
-<div id="entryToast" class="entry-toast" role="status" aria-live="polite"></div>
 
 <style>
   #entryModalBody > .card { box-shadow: none !important; border-radius: 0 !important; }
   #entryModalBody > .card > .card-body { padding-top: .25rem !important; }
-  .entry-toast {
-    position: fixed;
-    top: 76px;
-    left: 50%;
-    z-index: 1100;
-    width: min(92vw, 460px);
-    transform: translate(-50%, -12px);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .25s ease, transform .25s ease;
-  }
-  .entry-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
-  .entry-toast .alert {
-    margin: 0;
-    /* Fondo sólido: el color suave de la alerta va encima de la tarjeta */
-    background-color: var(--po-surface);
-    background-image: linear-gradient(var(--bs-alert-bg), var(--bs-alert-bg));
-    border: 1px solid var(--bs-alert-border-color);
-    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .9);
-  }
 </style>
 
 <script>
@@ -64,7 +43,6 @@ const EntryModal = (function () {
     let afterPop = null;
     let dirty = false;         // cambió algo (p. ej. la llave) y la página debe actualizarse
     let options = { onDone: null, reload: false };
-    let toastTimer = null;
 
     const $ = (id) => document.getElementById(id);
 
@@ -254,18 +232,29 @@ const EntryModal = (function () {
         alert.innerText = text;
     }
 
+    // Usa la misma pila flotante que los mensajes de Django (shell/_messages_alert):
+    // si hay otro aviso en pantalla se acomoda debajo en vez de encimarse
     function toast(text, kind) {
         if (!text) return;
-        const box = $("entryToast");
-        box.innerHTML = "";
+        let box = document.querySelector(".po-toasts");
+        if (!box) {
+            box = document.createElement("div");
+            box.className = "po-toasts";
+            box.setAttribute("role", "status");
+            box.setAttribute("aria-live", "polite");
+            document.body.append(box);
+        }
+        box.querySelectorAll("[data-entry-toast]").forEach(el => el.remove());
         const alert = document.createElement("div");
-        alert.className = `alert alert-${kind || "success"} d-flex align-items-center gap-2 small py-2`;
-        alert.innerHTML = `<i class="bi ${kind === "success" ? "bi-check-circle-fill" : "bi-exclamation-triangle-fill"}"></i>`;
-        alert.append(document.createTextNode(text));
+        alert.className = `alert alert-${kind || "success"} fade show po-life d-flex align-items-center gap-2 small py-2 mb-0`;
+        alert.dataset.entryToast = "";
+        alert.style.setProperty("--life", "4000ms");
+        alert.innerHTML = `<i class="bi ${kind === "success" ? "bi-check-circle-fill" : "bi-exclamation-triangle-fill"}"></i>`
+            + `<span class="me-auto"></span>`
+            + `<button type="button" class="btn-close btn-close-sm p-1" data-bs-dismiss="alert" aria-label="Cerrar"></button>`;
+        alert.querySelector("span").textContent = text;
         box.append(alert);
-        box.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => box.classList.remove("show"), 4000);
+        setTimeout(() => bootstrap.Alert.getOrCreateInstance(alert).close(), 4000);
     }
 
     // Mensaje que se muestra después de recargar la página

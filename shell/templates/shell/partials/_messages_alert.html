@@ -1,35 +1,34 @@
+{% comment %}
+Mensajes de Django como notificaciones flotantes (igual que «Entrada guardada»):
+no empujan el contenido y se cierran solos a los 4 s.
+{% endcomment %}
 {% if messages %}
-  <div class="mb-2" id="messages-alert">
+  <div class="po-toasts" id="messages-alert" role="status" aria-live="polite">
     {% for message in messages %}
-      <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show py-1 px-3 mb-1 small d-flex align-items-center" role="alert">
-
-        {% if message.tags == "success" %}
-          <i class="bi bi-check-circle-fill me-2"></i>
-        {% elif message.tags == "error" %}
-          <i class="bi bi-x-circle-fill me-2"></i>
-        {% elif message.tags == "warning" %}
-          <i class="bi bi-exclamation-triangle-fill me-2"></i>
-        {% elif message.tags == "info" %}
-          <i class="bi bi-info-circle-fill me-2"></i>
+      <div class="alert alert-{% if message.level_tag == 'error' %}danger{% else %}{{ message.level_tag|default:'secondary' }}{% endif %} fade show po-life d-flex align-items-center gap-2 small py-2 mb-0"
+           role="alert" data-autoclose="4000" style="--life: 4000ms">
+        {% if message.level_tag == "success" %}
+          <i class="bi bi-check-circle-fill"></i>
+        {% elif message.level_tag == "error" %}
+          <i class="bi bi-exclamation-octagon-fill"></i>
+        {% elif message.level_tag == "warning" %}
+          <i class="bi bi-exclamation-triangle-fill"></i>
+        {% elif message.level_tag == "info" %}
+          <i class="bi bi-info-circle-fill"></i>
         {% else %}
-          <i class="bi bi-bell-fill me-2"></i>
+          <i class="bi bi-bell-fill"></i>
         {% endif %}
-
-        <span>{{ message }}</span>
-        <button type="button" class="btn-close btn-close-sm ms-auto p-2" data-bs-dismiss="alert" aria-label="Close"></button>
+        <span class="me-auto">{{ message }}</span>
+        <button type="button" class="btn-close btn-close-sm p-1" data-bs-dismiss="alert" aria-label="Cerrar"></button>
       </div>
     {% endfor %}
   </div>
-{% endif %}
 
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const alerts = document.querySelectorAll('#messages-alert');
-    alerts.forEach(alert => {
-      setTimeout(() => {
-        const bsAlert = new bootstrap.Alert(alert);
-        bsAlert.close();
-      }, 5000);
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("#messages-alert [data-autoclose]").forEach(alert => {
+        setTimeout(() => bootstrap.Alert.getOrCreateInstance(alert).close(), Number(alert.dataset.autoclose));
+      });
     });
-  });
-</script>
+  </script>
+{% endif %}

@@ -89,7 +89,7 @@ recuerda en este dispositivo.
     padding: 8px 10px 10px;
     background: var(--po-surface);
     border-top: 1px solid var(--po-line);
-    box-shadow: 0 -16px 32px -16px rgba(0, 0, 0, .8);
+    box-shadow: 0 -16px 32px -16px var(--po-shadow);
     user-select: none;
     -webkit-user-select: none;
     touch-action: manipulation;       /* sin zoom por doble toque */
@@ -114,7 +114,7 @@ recuerda en este dispositivo.
   }
   .pk-key:active, .pk-key.pressed { transform: scale(.94); background: var(--po-line-strong); }
   .pk-small { height: 44px; font-size: 1rem; padding: 0; border-radius: 10px; }
-  .pk-letter { color: var(--po-green); }
+  .pk-letter { color: var(--po-accent); }
   .pk-prefix { color: var(--po-gold); font-weight: 800; }
   .pk-mode, .pk-action { font-size: 1rem; color: var(--po-muted); background: var(--po-inset); }
   .pk-search { grid-column: span 3; background: var(--po-green); border-color: var(--po-green); color: #052e16; font-size: 1rem; font-weight: 700; }
@@ -130,7 +130,7 @@ recuerda en este dispositivo.
     background: var(--po-surface-2);
     color: var(--po-text);
     font-size: .8rem;
-    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .9);
+    box-shadow: 0 10px 24px -10px var(--po-shadow-strong);
   }
   /* Espacio para que el contenido se pueda ver por encima del teclado */
   body.pk-on .container { margin-bottom: calc(var(--pk-height, 290px) + var(--pk-bottom, 72px) + 16px) !important; }

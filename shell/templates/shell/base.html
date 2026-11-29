@@ -7,7 +7,17 @@
     <title>{% block title %}ParkOps{% endblock %}</title>
 
     <link rel="manifest" href="{% static 'manifest.json' %}">
-    <meta name="theme-color" content="#07090c">
+    <meta name="theme-color" content="#0b0e13">
+    <script>
+      // Tema elegido por el usuario (se guarda en su navegador). Va antes de los
+      // estilos para que la página no parpadee en oscuro al abrir en tema claro.
+      (function () {
+        var theme = "dark";
+        try { theme = localStorage.getItem("parkops.theme") === "light" ? "light" : "dark"; } catch (e) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        if (theme === "light") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#e6eaf0");
+      })();
+    </script>
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -30,7 +40,7 @@
   <body class="d-flex flex-column min-vh-100">
 
     <!-- Navbar -->
-    <nav class="navbar navbar-dark po-navbar sticky-top px-3 py-3">
+    <nav class="navbar po-navbar sticky-top px-3 py-3">
 
         <div class="container-fluid d-flex align-items-center justify-content-between">
 
@@ -110,6 +120,14 @@
                     </li>
                     {% endif %}
 
+                    <li>
+                        <button type="button" class="dropdown-item d-flex align-items-center small po-theme-toggle" data-theme-toggle>
+                            <i class="bi bi-moon-stars-fill me-2"></i><i class="bi bi-sun-fill me-2"></i>
+                            <span class="me-auto">Tema</span>
+                            <span class="text-muted ms-3" data-theme-label>Oscuro</span>
+                        </button>
+                    </li>
+
                     <li><hr class="dropdown-divider"></li>
 
                     <li>
@@ -142,6 +160,25 @@
 
     <!-- Bootstrap JS -->
     <script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script>
+      // Cambiar entre tema oscuro y claro desde el menú de usuario
+      (function () {
+        const root = document.documentElement;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        const sync = () => document.querySelectorAll("[data-theme-label]").forEach(el => {
+          el.textContent = root.dataset.theme === "light" ? "Claro" : "Oscuro";
+        });
+        document.querySelectorAll("[data-theme-toggle]").forEach(btn => btn.addEventListener("click", (event) => {
+          event.stopPropagation();   // el menú queda abierto para ver el cambio
+          const theme = root.dataset.theme === "light" ? "dark" : "light";
+          root.dataset.theme = theme;
+          if (meta) meta.setAttribute("content", theme === "light" ? "#e6eaf0" : "#0b0e13");
+          try { localStorage.setItem("parkops.theme", theme); } catch (e) {}
+          sync();
+        }));
+        sync();
+      })();
+    </script>
     <script src="{% static 'htmx/htmx.min.js' %}"></script>
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <script>

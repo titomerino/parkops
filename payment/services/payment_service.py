@@ -58,4 +58,4 @@ def notify_pending_payments(request):
     for payment in get_pending_payments(request.parking):
         # En español aunque el sitio esté en inglés (str(payment) usa %B)
         month = f"{MONTHS[payment.billing_date.month - 1]} {payment.billing_date.year}"
-        messages.error(request, f"Mensualidad pendiente: ${payment.amount} de {month}", extra_tags="sticky")
+        messages.error(request, f"Mensualidad pendiente: ${payment.amount} de {month}")

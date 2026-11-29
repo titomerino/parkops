@@ -254,7 +254,7 @@ def test_alerta_de_pago_solo_del_parqueo(client_a, world):
     from payment.services.payment_service import get_pending_payments
     expected = len(get_pending_payments(world["A"]))
     assert expected >= 1
-    assert len([m for m in messages if "Pago" in m]) == expected
+    assert len([m for m in messages if m.startswith("Mensualidad pendiente")]) == expected
     assert Payment.objects.filter(subscription__parking=world["B"]).count() == 1
 
 

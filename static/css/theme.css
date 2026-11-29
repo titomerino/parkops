@@ -210,6 +210,30 @@ hr { border-color: var(--po-line); opacity: 1; }
 .alert-secondary, .alert-light, .alert-dark { --bs-alert-color: var(--po-text); --bs-alert-bg: var(--po-surface-2); --bs-alert-border-color: var(--po-line); }
 .alert .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
 
+/* Notificaciones flotantes (mensajes de Django): no empujan el contenido.
+   Mismo aspecto que el aviso «Entrada guardada» del modal de entradas. */
+.po-toasts {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  width: min(92vw, 460px);
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  pointer-events: none;
+}
+.po-toasts .alert {
+  pointer-events: auto;
+  background-color: var(--po-surface);
+  background-image: linear-gradient(var(--bs-alert-bg), var(--bs-alert-bg));
+  border: 1px solid var(--bs-alert-border-color);
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .9);
+}
+.po-toasts .alert.fade:not(.show) { transform: translateY(-12px); }
+.po-toasts .alert.fade { transition: opacity .25s ease, transform .25s ease; }
+
 /* Tarjetas de acciones rápidas del panel */
 .po-tile {
   background-color: var(--po-surface);

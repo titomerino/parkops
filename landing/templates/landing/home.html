@@ -153,8 +153,8 @@
     <div class="feat-grid">
       <div class="feat reveal"><div class="fi"><i class="bi bi-grid-3x3-gap"></i></div><h3>Teclado de placas<span class="tag-new">NUEVO</span></h3><p>P, números y A–F siempre a la mano, sin el teclado del celular tapando la pantalla. Escribes y aparecen los carros que están adentro.</p></div>
       <div class="feat reveal"><div class="fi"><i class="bi bi-window-stack"></i></div><h3>Entradas y salidas</h3><p>Se registran en una ventana sobre el buscador: nunca sales de la pantalla ni pierdes tiempo regresando.</p></div>
-      <div class="feat reveal"><div class="fi" style="background:rgba(56,189,248,.12);color:var(--cyan)"><i class="bi bi-camera"></i></div><h3>Placas con IA</h3><p>Apunta la cámara a la placa y la IA la escribe en el buscador, con zoom para leer de lejos.</p></div>
-      <div class="feat reveal"><div class="fi"><i class="bi bi-qr-code"></i></div><h3>Ticket QR y voz</h3><p>Escanea el ticket o dicta la placa: también la ponen en el buscador al instante.</p></div>
+      <div class="feat reveal"><div class="fi" style="background:rgba(56,189,248,.12);color:var(--cyan)"><i class="bi bi-camera"></i></div><h3>Placas con IA, QR y voz</h3><p>Apunta la cámara y la IA escribe la placa, con zoom para leer de lejos. También escaneas el ticket o dictas la placa.</p></div>
+      <div class="feat reveal"><div class="fi" style="background:rgba(245,185,66,.12);color:var(--gold)"><i class="bi bi-sun"></i></div><h3>Tema claro para el sol<span class="tag-new">NUEVO</span></h3><p>Colores de alto contraste para trabajar afuera. Cada empleado elige tema claro u oscuro en su menú.</p></div>
       <div class="feat reveal"><div class="fi"><i class="bi bi-calendar-check"></i></div><h3>Suscripciones</h3><p>Clientes mensuales, diarios o por hora con su propia tarifa. Al entrar, la app los reconoce.</p></div>
       <div class="feat reveal"><div class="fi" style="background:rgba(245,185,66,.12);color:var(--gold)"><i class="bi bi-key"></i></div><h3>Llaves en custodia</h3><p>Foto de la llave y número de gancho. Se borra sola cuando el carro sale.</p></div>
       <div class="feat reveal"><div class="fi"><i class="bi bi-bar-chart-line"></i></div><h3>Reportes al instante</h3><p>Del día, del mes o por placa: los ves en pantalla con el resumen por día y los imprimes o descargas en PDF o Excel.</p></div>
@@ -183,7 +183,13 @@
         <div class="dphone" aria-hidden="true">
           <div class="dscreen">
             <div class="notch"></div>
-            <div class="dtop"><span class="app-brand"><span class="logo-mark sm"><i class="bi bi-p-square-fill"></i></span>ParkOps</span><small>Parqueo Central</small></div>
+            <div class="dtop"><span class="app-brand"><span class="logo-mark sm"><i class="bi bi-p-square-fill"></i></span>ParkOps</span><small>Parqueo Central <span class="duser" id="dUser"><i class="bi bi-person-fill"></i><i class="bi bi-chevron-down"></i></span></small></div>
+            <div class="dmenu" id="dThemeMenu">
+              <div class="dmuted">Sesión activa</div>
+              <div><i class="bi bi-person-gear"></i>Mi cuenta</div>
+              <div class="dtheme" id="dThemeRow"><i class="bi bi-moon-stars-fill"></i>Tema<span id="dThemeLabel">Oscuro</span></div>
+              <div class="out"><i class="bi bi-box-arrow-right"></i>Cerrar sesión</div>
+            </div>
 
             <!-- Panel -->
             <div class="dview" data-v="panel">
@@ -203,12 +209,14 @@
                 </div>
               </div>
               <div class="dmuted" style="margin:4px 2px 6px">Acciones rápidas</div>
-              <div class="dtile g"><i class="bi bi-p-square"></i><span>Parqueo<small>Entradas y salidas</small></span></div>
-              <div class="dtile"><i class="bi bi-calendar-check-fill"></i><span>Suscripciones de Parqueo<small>Diarias o mensuales</small></span></div>
-              <div class="dtile"><i class="bi bi-cash-stack"></i><span>Tarifas<small>Precios por tiempo</small></span></div>
-              <div class="dtile"><i class="bi bi-people-fill"></i><span>Empleados<small>Usuarios y accesos</small></span></div>
-              <div class="dtile"><i class="bi bi-shield-check"></i><span>Auditoría<small>Quién hizo qué</small></span></div>
-              <div class="dtile"><i class="bi bi-file-earmark-pdf"></i><span>Reportes de parqueo<small>Reportes personalizados</small></span></div>
+              <div class="dtiles2">
+                <div class="dtile"><i class="bi bi-p-square"></i><span>Parqueo<small>Entradas y salidas</small></span></div>
+                <div class="dtile"><i class="bi bi-calendar-check-fill"></i><span>Suscripciones<small>Diarias y mensuales</small></span></div>
+                <div class="dtile"><i class="bi bi-cash-stack"></i><span>Tarifas<small>Precios por tiempo</small></span></div>
+                <div class="dtile"><i class="bi bi-people-fill"></i><span>Empleados<small>Usuarios y accesos</small></span></div>
+                <div class="dtile"><i class="bi bi-shield-check"></i><span>Auditoría<small>Quién hizo qué</small></span></div>
+                <div class="dtile"><i class="bi bi-file-earmark-pdf"></i><span>Reportes<small>Día, mes y placa</small></span></div>
+              </div>
             </div>
 
             <!-- Buscar placa -->
@@ -375,7 +383,7 @@
 
             <!-- Auditoría (solo el dueño) -->
             <div class="dview" data-v="auditoria">
-              <div class="drow" style="margin-bottom:8px"><b>Auditoría de Parqueo Central</b><span class="dpill w"><i class="bi bi-funnel"></i> Filtros</span></div>
+              <div class="drow" style="margin-bottom:8px"><b>Auditoría de Parqueo Central</b></div>
               <div class="daud-day">Hoy · 20/11/2026</div>
               <div class="daud"><span class="ic" style="color:var(--cyan)"><i class="bi bi-car-front-fill"></i></span><div>Dio salida a P11017E · cobró $3.00 · 2:30 h<small><i class="bi bi-person"></i> ana · 11:12</small></div></div>
               <div class="daud warn" style="transition-delay:.08s"><span class="ic" style="color:var(--cyan)"><i class="bi bi-car-front-fill"></i></span><div>Editó entrada de P903211: monto<small><i class="bi bi-person"></i> luis · 10:47</small>

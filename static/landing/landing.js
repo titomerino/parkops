@@ -93,6 +93,7 @@ document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click"
     {v: "mensual", nav: "panel", i: "bi-calendar-check", n: "Suscripciones", d: "Clientes mensuales, diarios o por hora con su propia tarifa. Al entrar, la app los reconoce."},
     {v: "reportes", nav: "panel", i: "bi-bar-chart-line", n: "Reportes", d: "Ves el reporte del día, del mes o por placa al instante, con el resumen por día. Lo imprimes o lo descargas en PDF o Excel."},
     {v: "auditoria", nav: "panel", i: "bi-shield-check", n: "Tarifas, empleados y auditoría", d: "Creas tus tarifas por tiempo, das acceso a tus empleados y ves quién registró, cobró o editó cada cosa."},
+    {v: "panel", nav: "panel", light: true, i: "bi-sun", n: "Tema claro", d: "Para trabajar a pleno sol: colores de alto contraste. Cada empleado elige tema claro u oscuro en su menú y su celular lo recuerda."},
   ];
   const DUR = 7000;
   const tour = document.getElementById("tour");
@@ -122,6 +123,14 @@ document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click"
   })();
 
   function play(v) {
+    const screen = document.querySelector(".dscreen"), menu = $("dThemeMenu"), label = $("dThemeLabel"), row = $("dThemeRow");
+    screen.classList.remove("light"); menu.classList.remove("on"); row.classList.remove("hit"); label.textContent = "Oscuro";
+    if (MODS[cur].light) {
+      later(() => menu.classList.add("on"), 900);
+      later(() => row.classList.add("hit"), 1700);
+      later(() => { row.classList.remove("hit"); screen.classList.add("light"); label.textContent = "Claro"; }, 1900);
+      later(() => menu.classList.remove("on"), 3200);
+    }
     if (v === "panel") {
       const el = document.querySelector("[data-v=panel] [data-count]"), end = +el.dataset.count, t0 = performance.now();
       (function f(t) {

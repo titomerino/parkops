@@ -388,6 +388,34 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 .dtile small{display:block;font-weight:500;opacity:.75;font-size:10.5px}
 .dtile.g{background:var(--green);color:#04130a}
 .dtile.y{background:var(--gold);color:#1a1200}
+/* Accesos del panel en dos columnas, ícono arriba (como en la app) */
+.dtiles2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.dtiles2 .dtile{flex-direction:column;justify-content:center;text-align:center;gap:4px;margin:0;padding:9px 6px;line-height:1.2}
+.dtiles2 .dtile i{font-size:18px;line-height:1}
+.dtiles2 .dtile small{font-size:10px;margin-top:1px}
+
+/* Menú de usuario del celular con el selector de tema */
+.duser{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:3px 8px;border-radius:999px;background:#151a22;color:var(--green);font-size:10px}
+.duser .bi-chevron-down{color:var(--muted);font-size:8px}
+.dmenu{position:absolute;top:58px;right:12px;z-index:6;width:170px;padding:8px;border-radius:12px;background:#151a22;border:1px solid #232b36;box-shadow:0 18px 40px -12px rgba(0,0,0,.9);font-size:11.5px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s,background .5s,border-color .5s;pointer-events:none}
+.dmenu.on{opacity:1;transform:none}
+.dmenu>div{display:flex;align-items:center;gap:7px;padding:5px 6px;border-radius:7px}
+.dmenu>div.dmuted{padding-top:0}
+.dmenu .dtheme span{margin-left:auto;color:var(--muted)}
+.dmenu .dtheme.hit{background:rgba(127,127,127,.22)}
+.dmenu .out{color:#f87171}
+
+/* Tema claro del celular (paso «Tema claro»): mismos colores que la app */
+.dscreen,.dtop,.dcard,.dtile,.dnav,.duser,.dstats>div+div{transition:background-color .5s,color .5s,border-color .5s}
+.dscreen.light{--text:#0f172a;--muted:#3d4757;--green:#166534;--gold:#92400e;--cyan:#075985;background:#e6eaf0;color:var(--text)}
+.dscreen.light .dtop{background:#e6eaf0}
+.dscreen.light .dcard,.dscreen.light .dtile{background:#fff;border:1px solid #c3ccd8}
+.dscreen.light .dstats>div+div{border-color:#c3ccd8}
+.dscreen.light .dnav{background:#fff;border-color:#c3ccd8}
+.dscreen.light .dnav div{color:#1e293b}
+.dscreen.light .duser{background:#fff;border:1px solid #7b8899}
+.dscreen.light .dmenu{background:#fff;border-color:#c3ccd8;box-shadow:0 18px 40px -12px rgba(15,23,42,.25)}
+.dscreen.light .dmenu .out{color:#b91c1c}
 
 /* Buscar y modales sobre el buscador */
 .dsearch{background:#151a22;border-radius:16px;padding:12px}
@@ -476,10 +504,9 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 .dsearch{position:relative}
 .dsearch .dsug{position:absolute;left:12px;right:12px;top:78px;z-index:3;margin:0}
 .kp span{display:flex;align-items:center;justify-content:center;gap:4px}
-/* Panel del recorrido: entran las 6 fichas del dueño */
+/* Panel del recorrido: las 6 fichas del dueño en dos columnas (.dtiles2) */
 [data-v=panel] .dcard{padding:10px 14px;margin-bottom:8px}
-[data-v=panel] .dtile{padding:6px 12px;margin-bottom:5px}
 /* El teclado de fondo se desenfoca él mismo (un filtro en un contenedor lo movería arriba) */
 .dsearch.dbehind ~ .kp{filter:blur(1px)}
-[data-v=panel] .dtile{padding:5px 12px;margin-bottom:4px}
 .screen .kp{bottom:56px}
+.dscreen.light .dnav .badge{background:#f5b942;color:#1a1200}

@@ -219,15 +219,18 @@ hr { border-color: var(--po-line); opacity: 1; }
 }
 .po-tile:hover { filter: brightness(1.12); color: var(--po-text); }
 .po-tile:active { transform: scale(.98); }
-/* Panel en dos columnas: ícono arriba y texto debajo para que quepa en el celular */
-.po-tiles .po-tile .card-body {
-  flex-direction: column;
-  align-items: flex-start !important;
-  gap: .45rem;
-  padding: .85rem 1rem !important;
+/* Panel en dos columnas: en el celular el ícono va arriba y el título debajo
+   para que el nombre tenga todo el ancho; en pantallas grandes, al lado */
+@media (max-width: 767.98px) {
+  .po-tiles .po-tile .card-body {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: .45rem;
+    padding: .85rem 1rem !important;
+  }
+  .po-tiles .po-tile .card-body > i { margin: 0 !important; line-height: 1; }
+  .po-tiles .po-tile small { display: block; font-size: .78rem; line-height: 1.25; }
 }
-.po-tiles .po-tile .card-body > i { margin: 0 !important; line-height: 1; }
-.po-tiles .po-tile small { display: block; font-size: .78rem; line-height: 1.25; }
 .po-tile-green { background-color: var(--po-green); color: var(--po-on-green); }
 .po-tile-green:hover { color: var(--po-on-green); }
 .po-tile-gold { background-color: var(--po-gold); color: #1a1200; }

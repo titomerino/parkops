@@ -6,12 +6,7 @@
 
 {% include 'shell/partials/_messages_alert.html' with messages=messages %}
 
-<div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-    <h2 class="h6 mb-0">Empleados de {{ current_parking.name }}</h2>
-    <a href="{% url 'employee_create' %}" data-entry-modal="{% url 'employee_create' %}" class="btn btn-success btn-sm rounded-pill text-nowrap">
-        <i class="bi bi-person-plus me-1"></i>Agregar
-    </a>
-</div>
+<h2 class="h6 mb-3">Empleados de {{ current_parking.name }}</h2>
 
 <div class="row g-2 align-items-start">
     {% for row in rows %}

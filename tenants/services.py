@@ -16,7 +16,7 @@ ROLE_PERMISSIONS = {
     OPERATOR_GROUP: [
         ("parking", "add_entry"),
         ("parking", "view_entry"),
-        ("parking", "view_platepolicy"),
+        # Sin suscripciones: las administra el dueño
         ("bathrooms", "add_bathroomentry"),
         ("bathrooms", "view_bathroomentry"),
     ],

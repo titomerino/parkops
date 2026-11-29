@@ -352,3 +352,23 @@ def test_roles_tienen_permisos_esperados(db):
 
     assert "add_entry" in operator and "view_statistics_entry" not in operator
     assert "view_statistics_entry" in owner and "delete_entry" not in owner
+    assert not {"view_platepolicy", "add_platepolicy", "change_platepolicy"} & operator
+    assert {"view_platepolicy", "add_platepolicy", "change_platepolicy"} <= owner
+
+
+@pytest.mark.django_db
+def test_operador_no_ve_suscripciones(client, world, django_user_model):
+    operator = django_user_model.objects.create_user("opera", password="x")
+    operator.groups.add(ensure_role_groups()[OPERATOR_GROUP])
+    ParkingMember.objects.create(user=operator, parking=world["A"])
+    client.force_login(operator)
+
+    assert "/parking/suscripciones/" not in body(client.get("/"))
+    assert client.get("/parking/suscripciones/").status_code in (302, 403)
+    assert client.get("/parking/suscripciones/registrar").status_code in (302, 403)
+
+
+@pytest.mark.django_db
+def test_dueno_ve_suscripciones(client_a, world):
+    assert "/parking/suscripciones/" in body(client_a.get("/"))
+    assert client_a.get("/parking/suscripciones/").status_code == 200

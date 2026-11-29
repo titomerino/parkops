@@ -173,7 +173,6 @@
   .plate-suggestions::-webkit-scrollbar { width: 6px; }
   .plate-suggestions::-webkit-scrollbar-thumb { background: var(--po-line-strong); border-radius: 6px; }
   .plate-suggestions-count { padding: 4px 10px 6px; color: var(--po-muted); font-size: .72rem; }
-  .plate-suggestions-empty { padding: 10px; color: var(--po-muted); font-size: .8rem; text-align: center; }
 </style>
 {% endblock %}
 
@@ -251,21 +250,23 @@
   function render(results, query) {
     items = results;
     current = -1;
+    // Sin coincidencias no se muestra nada: el aviso tapaba «Ingresar / buscar»
     if (!results.length) {
-      box.innerHTML = '<div class="plate-suggestions-empty">Ningún vehículo adentro con esa placa. Presiona «Ingresar / buscar» para registrar la entrada.</div>';
-    } else {
-      const count = `<div class="plate-suggestions-count">${results.length} vehículo${results.length === 1 ? "" : "s"} adentro</div>`;
-      box.innerHTML = count + results.map((r, i) => `
-        <a href="${r.url}" data-entry-modal="${r.modal_url}" class="plate-suggestion" role="option" id="plateSuggestion${i}" data-index="${i}">
-          <span class="ps-icon"><i class="bi bi-car-front-fill"></i></span>
-          <span class="text-truncate">
-            <span class="ps-plate">${highlight(r.label, query)}</span>
-            ${r.hook ? `<span class="badge rounded-pill text-bg-warning ms-1"><i class="bi bi-key-fill"></i> ${escape(r.hook)}</span>` : ""}
-            <span class="ps-detail d-block text-truncate">${escape(r.detail)}</span>
-          </span>
-          <span class="ps-go text-success">Salida <i class="bi bi-arrow-right"></i></span>
-        </a>`).join("");
+      box.innerHTML = "";
+      show(false);
+      return;
     }
+    const count = `<div class="plate-suggestions-count">${results.length} vehículo${results.length === 1 ? "" : "s"} adentro</div>`;
+    box.innerHTML = count + results.map((r, i) => `
+      <a href="${r.url}" data-entry-modal="${r.modal_url}" class="plate-suggestion" role="option" id="plateSuggestion${i}" data-index="${i}">
+        <span class="ps-icon"><i class="bi bi-car-front-fill"></i></span>
+        <span class="text-truncate">
+          <span class="ps-plate">${highlight(r.label, query)}</span>
+          ${r.hook ? `<span class="badge rounded-pill text-bg-warning ms-1"><i class="bi bi-key-fill"></i> ${escape(r.hook)}</span>` : ""}
+          <span class="ps-detail d-block text-truncate">${escape(r.detail)}</span>
+        </span>
+        <span class="ps-go text-success">Salida <i class="bi bi-arrow-right"></i></span>
+      </a>`).join("");
     box.scrollTop = 0;
     show(true);
   }

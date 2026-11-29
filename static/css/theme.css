@@ -234,6 +234,20 @@ hr { border-color: var(--po-line); opacity: 1; }
 .po-toasts .alert.fade:not(.show) { transform: translateY(-12px); }
 .po-toasts .alert.fade { transition: opacity .25s ease, transform .25s ease; }
 
+/* Barrita inferior que se agota durante la vida del aviso (--life) */
+.po-life { position: relative; overflow: hidden; }
+.po-life::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: currentColor;
+  opacity: .55;
+  transform-origin: left;
+  animation: po-life var(--life, 4000ms) linear forwards;
+}
+@keyframes po-life { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
 /* Tarjetas de acciones rápidas del panel */
 .po-tile {
   background-color: var(--po-surface);

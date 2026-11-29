@@ -15,7 +15,7 @@
         var theme = "dark";
         try { theme = localStorage.getItem("parkops.theme") === "light" ? "light" : "dark"; } catch (e) {}
         document.documentElement.setAttribute("data-theme", theme);
-        if (theme === "light") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f2f4f7");
+        if (theme === "light") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#e6eaf0");
       })();
     </script>
     <meta name="mobile-web-app-capable" content="yes">
@@ -172,7 +172,7 @@
           event.stopPropagation();   // el menú queda abierto para ver el cambio
           const theme = root.dataset.theme === "light" ? "dark" : "light";
           root.dataset.theme = theme;
-          if (meta) meta.setAttribute("content", theme === "light" ? "#f2f4f7" : "#0b0e13");
+          if (meta) meta.setAttribute("content", theme === "light" ? "#e6eaf0" : "#0b0e13");
           try { localStorage.setItem("parkops.theme", theme); } catch (e) {}
           sync();
         }));
